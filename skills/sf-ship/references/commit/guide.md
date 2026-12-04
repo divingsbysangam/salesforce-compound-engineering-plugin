@@ -47,13 +47,17 @@ Treat this as a snapshot. Re-read branch and staged set immediately before commi
 
 6. **Stage and commit** — stage **named files only** (never `git add -A` or `git add .`). Honor `exclude:<paths>` when the invocation carries it: those files stay uncommitted no matter what else changed. Use a separate shell call for `git add` and another for `git commit`. Do not join them with `&&`.
 
-Write the message to a file, then:
+Pass the full message on stdin, subject line, blank line, optional body. A message file at a fixed path is shared by parallel sessions, and one session then commits another's message.
 
 ```bash
-git commit -F <message-file> -- force-app/main/default/classes/Foo.cls force-app/main/default/classes/FooTest.cls
+git commit -F - -- force-app/main/default/classes/Foo.cls force-app/main/default/classes/FooTest.cls <<'SF_COMMIT_MESSAGE_END'
+type(scope): subject line
+
+Optional body.
+SF_COMMIT_MESSAGE_END
 ```
 
-No shell parses the message with `-F`. A `$`, quotes, backticks, or a multi-line body pass through under PowerShell and bash alike. Git's usual whitespace cleanup still applies.
+The quoted delimiter keeps the message literal, `$` and backticks included, and no shell parses it. Under PowerShell, set `$OutputEncoding = [Console]::InputEncoding = [Text.UTF8Encoding]::new()` and pipe a here-string: `@'` newline message newline `'@ | git commit -F - -- <paths>`. Git's usual whitespace cleanup still applies.
 
 7. **Confirm** — `git status`; report hash(es) and subject(s).
 

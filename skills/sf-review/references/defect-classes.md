@@ -25,3 +25,7 @@ A new test asserts a contract an existing test already owns, at another layer or
 ## Unrequested behavior rules
 
 When the review has a plan, also read the plan the other way. A behavior rule is a decision about what a user or caller observes that a product owner would otherwise have made, such as silently dropping a repeated platform event. When the diff introduces a behavior rule the plan does not ask for, report it as Low, advisory, and owned by the human. It does not change the verdict and it does not enter the fix list. Internal structure, refactors, and handling of inputs a requirement already covers are not behavior rules. Check the plan file, not only an extracted list of requirement ids.
+
+## Loosening a protection the diff adds (security)
+
+When a suggested fix would let a sharing, CRUD/FLS, validation, or other safety check accept something the reviewed change makes it refuse, do not mark it safe to apply, however small the fix is. State what the fix would let through and that a person must decide. The finding stays in the fix list as a manual item for the downstream resolver; it is not left out as the human's alone, because the list is what shows the PR reviewer what is still undecided.
