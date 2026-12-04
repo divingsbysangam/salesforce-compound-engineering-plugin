@@ -6,6 +6,13 @@
 
 ## [Unreleased]
 
+## [4.1.3] - 2026-12-04
+
+### Changed
+
+- **Commits read the message from stdin.** `/sf-ship mode:commit` passes the message on stdin instead of a shared message file, so parallel sessions stop committing each other's messages.
+- **A person decides whether to loosen a new protection.** `/sf-review` keeps a fix that would let a sharing, CRUD/FLS, or validation check accept what the diff makes it refuse as a manual item, with what it would let through.
+
 ## [4.1.2] - 2026-11-23
 
 ### Changed
